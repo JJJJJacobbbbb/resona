@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Resona</string>
+    <string name="tile_label">Resona</string>
+    <string name="widget_description">一键开关实时空间白噪音与专注音频</string>
+</resources>

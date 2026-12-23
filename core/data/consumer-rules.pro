@@ -1,0 +1,3 @@
+-keep class com.resona.data.codec.SoundscapeRecipe { *; }
+-keep class com.resona.data.model.ScenePreset { *; }
+-keep class com.resona.dsp.model.** { *; }
