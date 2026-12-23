@@ -1,10 +1,21 @@
 # Resona
 
+[![Android CI](https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml/badge.svg)](https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Android-API_26%2B-3DDC84.svg?logo=android&logoColor=white)](app/build.gradle.kts)
+[![Version](https://img.shields.io/badge/version-4.0.6-informational.svg)](app/build.gradle.kts)
+
+[简体中文](#简体中文) | [English](#english)
+
+---
+
+## 简体中文
+
 **零音频素材、100% 实时程序化合成（Procedural DSP）的开源 2D 空间白噪音与专注声景 Android 应用。**
 
 Resona 不内置任何 MP3/WAV 音频文件。所有细雨、山风、远雷、海浪、壁炉、溪流、白/粉红/布朗噪音、黑胶底噪、藏式颂钵、氛围和弦、双耳节拍以及自定义模块化音源，全部由纯 Kotlin DSP 引擎在手机端实时演算生成，彻底消除循环接缝与版权依赖，支持完全离线运行与零闭源构建。
 
-## 核心特性（v4.0.6）
+### 核心特性（v4.0.6）
 
 - **13 种内置程序化声源**：覆盖气象、自然生态、色彩噪音、器乐质感与双耳脑波节拍，底层无锁多轨混音 + `tanh` 软限幅防削波。
 - **5 模块自定义声音工坊（`CUSTOM_SYNTH`）**：支持从零或基于内置声源派生自定义音色，实时试听、保存至本地库，并通过开放配方口令分享。
@@ -18,7 +29,7 @@ Resona 不内置任何 MP3/WAV 音频文件。所有细雨、山风、远雷、�
   - Jetpack Glance 桌面小组件与下拉状态栏快捷磁贴（`TileService`）。
 - **隐私友好**：无网络、存储、定位等非必要权限，所有合成与数据均在设备本地完成。
 
-## 模块架构
+### 模块架构
 
 | 模块 | 职责 | 依赖关系 |
 | :--- | :--- | :--- |
@@ -27,7 +38,7 @@ Resona 不内置任何 MP3/WAV 音频文件。所有细雨、山风、远雷、�
 | `:core:data` | Room 数据库（v2）、DataStore 偏好、开放配方 JSON/短口令编解码 | 仅依赖 `:core:dsp` |
 | `:app` | Compose UI、黑胶 2D 声场与 AGSL 水滴渲染、声音工坊、Glance 微件与快捷磁贴 | 依赖以上三个核心模块 |
 
-## 本地构建与测试
+### 本地构建与测试
 
 环境要求：JDK 17、Android Studio Ladybug (2024.2+) 或 Gradle 8.9+、Android SDK 35（`minSdk = 26`）。
 
@@ -44,6 +55,58 @@ gradle :app:assembleRelease
 
 > 提示：当前仓库使用系统 Gradle 8.9 构建；如需使用 `./gradlew`，可在本地执行一次 `gradle wrapper --gradle-version 8.9` 生成启动脚本。
 
-## 开源许可
+### 开源许可
 
 本项目采用 [Apache License 2.0](LICENSE) 开源许可。
+
+---
+
+## English
+
+**An open-source, zero-asset, 100% real-time procedural DSP 2D spatial white noise & focus soundscape app for Android.**
+
+Resona bundles **no** MP3 or WAV audio files. Every sound—light rain, mountain wind, distant thunder, ocean waves, fireplace crackle, brook, white/pink/brown noise, vinyl crackle, Tibetan singing bowl, ambient chords, binaural beats, and custom modular synths—is synthesized in real time on-device by a pure Kotlin DSP engine. This completely eliminates loop seams and audio licensing dependencies, enabling fully offline playback and a 100% open-source build.
+
+### Key Features (v4.0.6)
+
+- **13 Built-in Procedural Sound Sources**: Covers weather, nature, colored noise, musical textures, and binaural beats, powered by lock-free multi-track mixing and `tanh` soft clipping to prevent distortion.
+- **5-Module Custom Sound Workshop (`CUSTOM_SYNTH`)**: Create custom timbres from scratch or derive them from built-in presets, preview in real time, save to your local library, and share via open recipe codes.
+- **Vinyl Turntable 2D Spatial Soundstage & AGSL Optical Droplets**: Built with Jetpack Compose Canvas and `RuntimeShader` (AGSL). Drag droplets to control equal-power stereo panning, inverse-square distance attenuation, and air-absorption high-frequency low-pass filtering in real time. Enable turntable rotation for dynamic orbiting spatialization, backed by fixed-resolution offscreen texture caching for smooth high-FPS rendering.
+- **Smooth Playback & Scene Transitions**: Configurable cosine S-curve fade-in/fade-out durations for both play/pause and record switching, unified master volume control, and scheduled auto-switching (3/5/10/20 min presets or custom intervals).
+- **Open Soundscape Recipes**: Encode the current spatial mix or custom synth patch into a compact `RESONA1:` short code or JSON for easy community sharing and one-tap import.
+- **Deep Android System Integration**:
+  - `Media3 (MediaSessionService)` foreground playback service with lock-screen controls, headset media button support, and Android 14+ compliance.
+  - `AudioFocus` auto-ducking and automatic pause when headphones disconnect (`ACTION_AUDIO_BECOMING_NOISY`).
+  - Sleep timer (with smooth end fade-out) and Pomodoro focus timer (procedurally synthesized singing bowl chime + 7-day focus statistics chart).
+  - Jetpack Glance home screen widget and Quick Settings tile (`TileService`).
+- **Privacy-First & Offline-First**: Requests no unnecessary permissions (no network, storage, or location access). All synthesis and data stay strictly on-device.
+
+### Module Architecture
+
+| Module | Responsibility | Dependencies |
+| :--- | :--- | :--- |
+| `:core:dsp` | Pure JVM real-time DSP synthesizers, 5-module custom synth engine, biquad filters, 2D spatial panning, and lock-free mixing | Zero Android dependencies |
+| `:core:audio` | Dedicated high-priority `AudioTrack` thread, `AudioFocus`, cosine fade/crossfade, timers, and Media3 foreground service | `:core:dsp` only |
+| `:core:data` | Room database (v2), DataStore preferences, and open recipe JSON / short-code codec | `:core:dsp` only |
+| `:app` | Jetpack Compose UI, 2D vinyl soundstage & AGSL droplet rendering, Sound Workshop, Glance widget, and Quick Settings tile | All three core modules |
+
+### Build & Test Locally
+
+Requirements: JDK 17, Android Studio Ladybug (2024.2+) or Gradle 8.9+, Android SDK 35 (`minSdk = 26`).
+
+```bash
+# Run pure JVM DSP engine and recipe codec unit tests
+gradle :core:dsp:test :core:data:testDebugUnitTest
+
+# Build Debug APK
+gradle :app:assembleDebug
+
+# Build Release APK with R8 minification & resource shrinking
+gradle :app:assembleRelease
+```
+
+> Note: This repository is built with system Gradle 8.9. If you prefer `./gradlew`, run `gradle wrapper --gradle-version 8.9` locally to generate the wrapper scripts.
+
+### License
+
+Licensed under the [Apache License 2.0](LICENSE).
