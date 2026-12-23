@@ -24,6 +24,16 @@
   <a href="#简体中文"><strong>简体中文</strong></a> · <a href="#english"><strong>English</strong></a> · <a href="https://github.com/JJJJJacobbbbb/resona/releases/latest"><strong>下载 APK / Download APK</strong></a>
 </p>
 
+### 实机演示与界面 / Live Demo & Screenshots
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="19%" alt="Live 2D Spatial Vinyl & AGSL Droplets Demo" />
+  <img src="docs/assets/screenshots/01_turntable.png" width="19%" alt="2D Vinyl Turntable & AGSL Optical Droplets" />
+  <img src="docs/assets/screenshots/02_crate.png" width="19%" alt="Vinyl Crate & Soundscapes" />
+  <img src="docs/assets/screenshots/03_workshop.png" width="19%" alt="5-Module Custom Sound Workshop" />
+  <img src="docs/assets/screenshots/04_mixer.png" width="19%" alt="Track Mixer Waveform Scrubbers" />
+</p>
+
 ---
 
 ## 简体中文
