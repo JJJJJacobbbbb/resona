@@ -1,0 +1,12 @@
+Resona is an open-source, zero-asset, 100% real-time procedural DSP 2D spatial white noise and focus soundscape app for Android.
+
+Resona bundles zero MP3 or WAV audio files. Every sound—light rain, mountain wind, distant thunder, ocean waves, fireplace crackle, brook, white/pink/brown noise, vinyl crackle, Tibetan singing bowl, ambient chords, binaural beats, and custom modular synths—is synthesized in real time on-device by a pure Kotlin DSP engine.
+
+Key Features:
+- 13 Built-in Procedural Sound Sources: weather, nature, colored noise, musical textures, and binaural beats with lock-free multi-track mixing and tanh soft clipping.
+- 5-Module Custom Sound Workshop: create custom timbres from scratch or derive them from built-in presets, audition in real time, and save locally.
+- 2D Vinyl Spatial Soundstage & AGSL Optical Droplets: drag droplets to control equal-power stereo panning, inverse-square distance attenuation, and air-absorption low-pass filtering in real time. Enable turntable rotation for orbiting spatialization.
+- Smooth Transitions: configurable cosine S-curve fade-in/fade-out for play/pause and scene switching, unified master volume, and scheduled auto-switching.
+- Open Soundscape Recipes: export and import soundscapes or custom patches as compact RESONA1: short codes or JSON.
+- Deep Android Integration: Media3 foreground service, lock-screen and headset controls, AudioFocus ducking, sleep timer, Pomodoro focus timer with 7-day stats, Jetpack Glance widget, and Quick Settings tile.
+- Privacy-First & Offline-First: no network, storage, or location permissions. All synthesis and data stay strictly on-device.

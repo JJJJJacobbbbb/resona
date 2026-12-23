@@ -1,0 +1,5 @@
+- Initial open-source release of Resona (v4.0.6)
+- 13 built-in real-time Kotlin procedural DSP sound sources (0 KB audio assets)
+- 5-module Custom Sound Workshop & open RESONA1: shareable recipes
+- Vinyl turntable 2D spatial soundstage with AGSL optical droplets
+- Media3 playback service, sleep timer, Pomodoro focus timer, Glance widget & Quick Settings tile

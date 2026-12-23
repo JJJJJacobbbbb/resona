@@ -1,0 +1,132 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v4.0.6)'
+        required: true
+        default: 'v4.0.6'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Run DSP & Data Unit Tests
+        run: gradle :core:dsp:test :core:data:testDebugUnitTest --stacktrace
+
+      - name: Determine release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Build & Package APK
+        id: build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          mkdir -p release-artifacts
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Release signing secrets detected — building signed R8-minified Release APK..."
+            gradle :app:assembleRelease --stacktrace
+            echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
+            BUILD_TOOLS_DIR=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+            UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+            ALIGNED_APK="release-artifacts/aligned.apk"
+            OUT_APK="release-artifacts/resona-${TAG}.apk"
+            "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+            "$BUILD_TOOLS_DIR/apksigner" sign \
+              --ks release.keystore \
+              --ks-pass "pass:${KEYSTORE_PASSWORD}" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass "pass:${KEY_PASSWORD}" \
+              --out "$OUT_APK" \
+              "$ALIGNED_APK"
+            "$BUILD_TOOLS_DIR/apksigner" verify "$OUT_APK"
+            rm -f release.keystore "$ALIGNED_APK"
+            echo "build_type=release" >> "$GITHUB_OUTPUT"
+            echo "apk_file=resona-${TAG}.apk" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release signing secrets configured — building installable Debug APK..."
+            gradle :app:assembleDebug --stacktrace
+            OUT_APK="release-artifacts/resona-${TAG}-debug.apk"
+            cp app/build/outputs/apk/debug/app-debug.apk "$OUT_APK"
+            echo "build_type=debug" >> "$GITHUB_OUTPUT"
+            echo "apk_file=resona-${TAG}-debug.apk" >> "$GITHUB_OUTPUT"
+          fi
+
+          (cd release-artifacts && sha256sum *.apk > SHA256SUMS.txt)
+          APK_SIZE=$(du -h "release-artifacts/${OUT_APK##*/}" | cut -f1)
+          echo "apk_size=${APK_SIZE}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          BUILD_TYPE: ${{ steps.build.outputs.build_type }}
+          APK_FILE: ${{ steps.build.outputs.apk_file }}
+          APK_SIZE: ${{ steps.build.outputs.apk_size }}
+        run: |
+          cat > release-notes.md <<EOF
+          ## Resona ${TAG}
+
+          **零音频素材、100% 实时程序化合成（Procedural DSP）的 2D 空间白噪音与专注声景 Android 应用**
+          *Zero-asset, 100% real-time procedural DSP 2D spatial white noise & focus soundscape app for Android.*
+
+          ### 下载安装 / Download & Install
+          - **APK**: \`${APK_FILE}\` (${APK_SIZE}, Android 8.0 / API 26+)
+          - **校验 / Checksum**: 见附件 \`SHA256SUMS.txt\`
+          - 支持 [Obtainium](https://github.com/ImranR98/Obtainium) 自动跟踪 GitHub Releases 更新。
+
+          ### 核心亮点 / Highlights
+          - 13 built-in real-time procedural DSP sound sources + 5-module Custom Sound Workshop (\`CUSTOM_SYNTH\`)
+          - Vinyl turntable 2D spatial soundstage with Jetpack Compose Canvas & AGSL optical droplets
+          - Open \`RESONA1:\` short-code & JSON soundscape recipes
+          - Media3 foreground playback, AudioFocus ducking, sleep timer, Pomodoro timer, Glance widget & Quick Settings tile
+          - Zero audio files bundled, zero network/storage/location permissions, 100% offline
+          EOF
+
+          if [ "$BUILD_TYPE" = "debug" ]; then
+            cat >> release-notes.md <<'EOF'
+
+          > **Note**: This APK is built with the Android debug signing key for immediate testing and preview. Once repository signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) are configured, future tagged releases will automatically publish R8-minified signed release APKs.
+          EOF
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-artifacts/* --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-artifacts/* \
+              --title "Resona ${TAG}" \
+              --notes-file release-notes.md
+          fi

@@ -1,11 +1,28 @@
-# Resona
+<p align="center">
+  <img src="docs/assets/social-preview.png" alt="Resona — Zero-Asset Procedural DSP 2D Spatial White Noise & Focus Soundscapes for Android" width="100%" />
+</p>
 
-[![Android CI](https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml/badge.svg)](https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Android-API_26%2B-3DDC84.svg?logo=android&logoColor=white)](app/build.gradle.kts)
-[![Version](https://img.shields.io/badge/version-4.0.6-informational.svg)](app/build.gradle.kts)
+<p align="center">
+  <a href="https://github.com/JJJJJacobbbbb/resona/releases/latest">
+    <img src="https://img.shields.io/github/v/release/JJJJJacobbbbb/resona?display_name=tag&color=DA4B24" alt="GitHub Release" />
+  </a>
+  <a href="https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml">
+    <img src="https://github.com/JJJJJacobbbbb/resona/actions/workflows/android-ci.yml/badge.svg" alt="Android CI" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" />
+  </a>
+  <a href="app/build.gradle.kts">
+    <img src="https://img.shields.io/badge/Android-API_26%2B-3DDC84.svg?logo=android&logoColor=white" alt="Android API 26+" />
+  </a>
+  <a href="https://github.com/JJJJJacobbbbb/resona/discussions">
+    <img src="https://img.shields.io/github/discussions/JJJJJacobbbbb/resona?label=Recipes%20%26%20Discussions" alt="GitHub Discussions" />
+  </a>
+</p>
 
-[简体中文](#简体中文) | [English](#english)
+<p align="center">
+  <a href="#简体中文"><strong>简体中文</strong></a> · <a href="#english"><strong>English</strong></a> · <a href="https://github.com/JJJJJacobbbbb/resona/releases/latest"><strong>下载 APK / Download APK</strong></a>
+</p>
 
 ---
 
@@ -15,13 +32,18 @@
 
 Resona 不内置任何 MP3/WAV 音频文件。所有细雨、山风、远雷、海浪、壁炉、溪流、白/粉红/布朗噪音、黑胶底噪、藏式颂钵、氛围和弦、双耳节拍以及自定义模块化音源，全部由纯 Kotlin DSP 引擎在手机端实时演算生成，彻底消除循环接缝与版权依赖，支持完全离线运行与零闭源构建。
 
+### 下载安装
+
+- **直接下载 APK**：前往 [GitHub Releases](https://github.com/JJJJJacobbbbb/resona/releases/latest) 下载最新安装包（支持 Android 8.0 / API 26 及以上）。
+- **Obtainium 自动更新**：在 [Obtainium](https://github.com/ImranR98/Obtainium) 中添加仓库地址 `https://github.com/JJJJJacobbbbb/resona` 即可自动获取后续版本更新。
+
 ### 核心特性（v4.0.6）
 
 - **13 种内置程序化声源**：覆盖气象、自然生态、色彩噪音、器乐质感与双耳脑波节拍，底层无锁多轨混音 + `tanh` 软限幅防削波。
 - **5 模块自定义声音工坊（`CUSTOM_SYNTH`）**：支持从零或基于内置声源派生自定义音色，实时试听、保存至本地库，并通过开放配方口令分享。
 - **黑胶转盘 2D 空间声场与 AGSL 光学水滴**：基于 Jetpack Compose Canvas 与 RuntimeShader（AGSL），拖拽水滴即可实时控制等功率立体声声像、反平方距离衰减与空气高频吸收低通滤波；开启转盘环绕后声源随唱片旋转动态环绕，支持固定分辨率离屏纹理缓存以保持高帧率流畅度。
 - **平滑播放与切歌过渡**：支持自定义「开始与暂停渐入渐出」及「切换唱片渐入渐出」时长（余弦 S 曲线），统一主音量与定时自动切换唱片（支持 3/5/10/20 分钟及自定义间隔）。
-- **开放声景配方**：一键将当前声场或自制音源编码为 `RESONA1:` 短口令或 JSON，便于社区分享与一键导入。
+- **开放声景配方**：一键将当前声场或自制音源编码为 `RESONA1:` 短口令或 JSON，欢迎在 [GitHub Discussions](https://github.com/JJJJJacobbbbb/resona/discussions) 分享你的配方并一键导入社区作品。
 - **系统级完整集成**：
   - `Media3 (MediaSessionService)` 前台播放服务，支持锁屏控制、耳机线控、Android 14+ 合规。
   - `AudioFocus` 自动闪避（Ducking）与耳机拔出自动暂停（`ACTION_AUDIO_BECOMING_NOISY`）。
@@ -67,13 +89,18 @@ gradle :app:assembleRelease
 
 Resona bundles **no** MP3 or WAV audio files. Every sound—light rain, mountain wind, distant thunder, ocean waves, fireplace crackle, brook, white/pink/brown noise, vinyl crackle, Tibetan singing bowl, ambient chords, binaural beats, and custom modular synths—is synthesized in real time on-device by a pure Kotlin DSP engine. This completely eliminates loop seams and audio licensing dependencies, enabling fully offline playback and a 100% open-source build.
 
+### Download & Install
+
+- **Direct APK**: Grab the latest APK from [GitHub Releases](https://github.com/JJJJJacobbbbb/resona/releases/latest) (Android 8.0 / API 26+).
+- **Obtainium**: Add `https://github.com/JJJJJacobbbbb/resona` in [Obtainium](https://github.com/ImranR98/Obtainium) to track and install future updates automatically.
+
 ### Key Features (v4.0.6)
 
 - **13 Built-in Procedural Sound Sources**: Covers weather, nature, colored noise, musical textures, and binaural beats, powered by lock-free multi-track mixing and `tanh` soft clipping to prevent distortion.
 - **5-Module Custom Sound Workshop (`CUSTOM_SYNTH`)**: Create custom timbres from scratch or derive them from built-in presets, preview in real time, save to your local library, and share via open recipe codes.
 - **Vinyl Turntable 2D Spatial Soundstage & AGSL Optical Droplets**: Built with Jetpack Compose Canvas and `RuntimeShader` (AGSL). Drag droplets to control equal-power stereo panning, inverse-square distance attenuation, and air-absorption high-frequency low-pass filtering in real time. Enable turntable rotation for dynamic orbiting spatialization, backed by fixed-resolution offscreen texture caching for smooth high-FPS rendering.
 - **Smooth Playback & Scene Transitions**: Configurable cosine S-curve fade-in/fade-out durations for both play/pause and record switching, unified master volume control, and scheduled auto-switching (3/5/10/20 min presets or custom intervals).
-- **Open Soundscape Recipes**: Encode the current spatial mix or custom synth patch into a compact `RESONA1:` short code or JSON for easy community sharing and one-tap import.
+- **Open Soundscape Recipes**: Encode the current spatial mix or custom synth patch into a compact `RESONA1:` short code or JSON. Share and discover community patches in [GitHub Discussions](https://github.com/JJJJJacobbbbb/resona/discussions).
 - **Deep Android System Integration**:
   - `Media3 (MediaSessionService)` foreground playback service with lock-screen controls, headset media button support, and Android 14+ compliance.
   - `AudioFocus` auto-ducking and automatic pause when headphones disconnect (`ACTION_AUDIO_BECOMING_NOISY`).
